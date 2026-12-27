@@ -1,0 +1,242 @@
+html
+<html lang="pl">
+<head>
+<meta charset="utf-8"/>
+<meta name="referrer" content="strict-origin-when-cross-origin"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="#4a102b" name="theme-color"/>
+<title>Dla Heleny ❤️</title>
+<style>
+:root{--pink:#ff8db8;--light:#ffe0eb;--wine:#4a102b;--card:#fff5f8}
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,serif;background:radial-gradient(circle at top,#8b2852,#310d24 70%);color:#fff3f7;overflow-x:hidden}
+.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.heart{position:absolute;bottom:-40px;color:#ff9fc4;opacity:.5;animation:float 11s linear infinite}
+@keyframes float{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+main{position:relative;z-index:1;width:min(760px,92%);margin:auto;padding:28px 0 60px}
+.hero,.panel{background:#fff5f8;color:#59233b;border:1px solid #ffc5da;border-radius:25px;padding:26px;margin:18px 0;box-shadow:0 12px 35px #16061155}
+.hero{text-align:center;padding:40px 24px;background:linear-gradient(145deg,#fff1f6,#ffd8e7)}
+.eyebrow{letter-spacing:3px;text-transform:uppercase;font:12px Arial,sans-serif;color:#a3486d}
+h1{font-size:clamp(42px,10vw,68px);margin:14px 0 8px;color:#9e315d}
+h2{font-size:27px;color:#9e315d;margin:0 0 16px}
+p{font-size:17px;line-height:1.75;margin:10px 0}
+.hero p{max-width:520px;margin:12px auto}
+button{border:0;border-radius:30px;background:#a83261;color:white;padding:13px 22px;font-size:15px;cursor:pointer;margin-top:12px}
+button:hover{background:#7f2048}
+.small{font:13px Arial,sans-serif;color:#99516e}
+.photo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.photo-slot{min-height:170px;border:2px dashed #e99ab8;border-radius:17px;background:#ffe8f0;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;color:#9e5572;overflow:hidden}
+.photo-slot img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.photo-slot{position:relative}
+.photo-slot input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.reasons{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.reason{background:#ffe5ee;padding:14px;border-radius:15px;line-height:1.5}
+.letter{white-space:pre-line}
+.memory-list{display:grid;gap:12px}
+.memory{border-left:4px solid #e99ab8;background:#ffe8f0;padding:14px 16px;border-radius:12px}
+.memory strong{color:#a83261;display:block;margin-bottom:5px}
+.open-card{background:#ffe5ee;border:1px solid #ffc5da;border-radius:16px;padding:15px;margin:10px 0}
+.open-card button{margin-top:5px}
+.hidden-note{display:none;background:#fff;padding:13px;border-radius:12px;line-height:1.7}
+.compliment-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.compliment{background:#ffe5ee;padding:13px;border-radius:14px;text-align:center;line-height:1.5}
+.question{background:#ffe8f0;padding:16px;border-radius:15px;margin:12px 0}
+.question button{margin:5px 5px 0 0}
+#quizresult{font-weight:bold;color:#a83261}
+.final{text-align:center;background:linear-gradient(145deg,#ffe6ef,#ffc8dc)}
+.final .big{font-size:38px;color:#a83261}
+footer{text-align:center;color:#ffdce9;font:12px Arial,sans-serif;padding-top:20px}
+@media(max-width:520px){.photo-grid,.reasons,.compliment-grid{grid-template-columns:1fr}.photo-slot{min-height:210px}.hero,.panel{padding:22px}}
+</style>
+</head>
+<body>
+<div class="hearts" id="hearts"></div>
+<section id="lockscreen" style="position:fixed;inset:0;z-index:10;background:radial-gradient(circle at top,#8b2852,#310d24 75%);display:flex;align-items:center;justify-content:center;padding:22px;text-align:center">
+<div style="width:min(420px,100%);background:#fff5f8;color:#59233b;border-radius:25px;padding:30px 22px;box-shadow:0 12px 35px #16061188">
+<div style="font-size:42px;color:#a83261">♥</div>
+<h2 style="margin:8px 0">mała niespodzianka dla heleny</h2>
+<p>wpisz swój tajny kod żeby otworzyć prezent</p>
+<input id="pininput" inputmode="numeric" maxlength="8" placeholder="wpisz kod pin" style="width:100%;padding:14px;border:1px solid #e99ab8;border-radius:14px;text-align:center;font-size:20px;letter-spacing:5px" type="password"/>
+<button onclick="unlock()">otwórz prezent ❤️</button>
+<p aria-live="polite" id="pinerror" style="color:#a83261;font-size:14px"></p>
+<p class="small">kod ustawiony przez brata</p>
+</div>
+</section>
+<main id="gift" style="display:none">
+<section class="hero">
+<div class="eyebrow">mały prezent od serca</div>
+<h1>dla heleny ❤️</h1>
+<p>czasami wystarczą dwie osoby i wiele rozmów żeby ktoś stał się naprawdę ważną częścią życia</p>
+<p class="small">przygotuj się na kilka słów od twojego brata</p>
+<button onclick="document.getElementById('list').scrollIntoView({behavior:'smooth'})">otwórz prezent ♡</button>
+</section>
+<section class="panel">
+<h2>piosenka dla ciebie 🎵</h2>
+<p>wybrałem tę piosenkę specjalnie dla ciebie ❤️</p>
+<div style="border-radius:16px;overflow:hidden;margin:14px 0">
+  <iframe
+    src="https://open.spotify.com/embed/track/2dgaJEfUPrgBwMVesXiybJ?utm_source=generator"
+    title="White 2115 – Easy Rider"
+    width="100%" height="152"
+    style="border:0;border-radius:16px"
+    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+    loading="lazy"
+    referrerpolicy="strict-origin-when-cross-origin">
+  </iframe>
+</div>
+<p class="small">Naciśnij ▶, aby posłuchać piosenki tutaj, na stronie prezentu ❤️ Jeśli odtwarzacz się nie pokaże, Spotify może blokować osadzanie w tej przeglądarce.</p>
+</section>
+<section class="panel">
+<h2>nasze małe miejsce 📸</h2>
+<p>tutaj możesz dodać swoje ulubione zdjęcia heleny</p>
+<div class="photo-grid">
+<label class="photo-slot">kliknij i dodaj zdjęcie 1<input accept="image/*" onchange="addPhoto(this)" type="file"/></label>
+<label class="photo-slot">kliknij i dodaj zdjęcie 2<input accept="image/*" onchange="addPhoto(this)" type="file"/></label>
+<label class="photo-slot">kliknij i dodaj zdjęcie 3<input accept="image/*" onchange="addPhoto(this)" type="file"/></label>
+<label class="photo-slot">kliknij i dodaj zdjęcie 4<input accept="image/*" onchange="addPhoto(this)" type="file"/></label>
+</div>
+<p class="small">zdjęcia wybierasz ze swojego urządzenia</p>
+</section>
+<section class="panel" id="list">
+<h2>kilka słów od brata 💌</h2>
+<p class="letter">helena
+
+znamy się dopiero dwa miesiące a przez ten czas stałaś się dla mnie naprawdę ważną osobą
+
+chcę ci podziękować za każdą rozmowę za każdą chwilę śmiechu i za to że mogę mieć cię w swoim życiu
+
+nawet jeśli jeszcze nigdy nie spotkaliśmy się na żywo to nasza więź jest dla mnie czymś wyjątkowym
+
+chcę żebyś zawsze pamiętała że możesz na mnie liczyć i że nie musisz udawać kogoś kim nie jesteś
+
+życzę ci mnóstwa powodów do uśmiechu spełnienia marzeń i ludzi którzy będą cię doceniać tak jak na to zasługujesz
+
+dziękuję że jesteś helena ❤️</p>
+</section>
+<section class="panel">
+<h2>10 powodów dla których jesteś wyjątkowa 🌷</h2>
+<div class="reasons">
+<div class="reason">♡ potrafisz poprawić mi humor</div>
+<div class="reason">♡ jesteś ważną częścią mojego życia</div>
+<div class="reason">♡ mogę z tobą rozmawiać</div>
+<div class="reason">♡ masz w sobie dużo dobra</div>
+<div class="reason">♡ potrafisz wywołać uśmiech</div>
+<div class="reason">♡ nasze rozmowy mają znaczenie</div>
+<div class="reason">♡ jesteś sobą</div>
+<div class="reason">♡ mogę dzielić z tobą codzienność</div>
+<div class="reason">♡ dajesz mi wiele powodów do wdzięczności</div>
+<div class="reason">♡ po prostu jesteś heleną ❤️</div>
+</div>
+<p class="small">możesz zmienić te powody na własne wspomnienia i wasze teksty</p>
+</section>
+<section class="panel">
+<h2>nasza mała historia 🌙</h2>
+<p>Nie trzeba znać kogoś od lat żeby ta osoba zaczęła mieć znaczenie Czasem wystarczy kilka rozmów trochę zaufania i to uczucie że dobrze jest mieć kogoś po drugiej stronie</p>
+<div class="memory-list">
+<div class="memory"><strong>🌷 początek</strong>Moment w którym zaczęliśmy rozmawiać i powoli poznawać się coraz lepiej</div>
+<div class="memory"><strong>💬 nasze rozmowy</strong>Wiadomości śmiech zwykłe opowiadanie o dniu — małe rzeczy które potrafią poprawić nastrój</div>
+<div class="memory"><strong>❤️ teraz</strong>Cieszę się że jesteś w moim życiu Mam nadzieję że przed nami jeszcze dużo dobrych rozmów i wspólnych wspomnień</div>
+</div>
+</section>
+<section class="panel">
+<h2>otwórz kiedy… 💌</h2>
+<p>Każda koperta skrywa kilka słów Kliknij żeby ją otworzyć</p>
+<div class="open-card"><strong>…masz gorszy dzień ☁️</strong><br/><button onclick="toggleNote('note1')">otwórz wiadomość</button><p class="hidden-note" id="note1">Pamiętaj że gorszy dzień nie przekreśla wszystkiego dobrego Nie musisz zawsze mieć siły ani udawać że wszystko jest idealnie Życzę ci żeby jutro przyniosło coś miłego ❤️</p></div>
+<div class="open-card"><strong>…potrzebujesz się uśmiechnąć 🌞</strong><br/><button onclick="toggleNote('note2')">otwórz wiadomość</button><p class="hidden-note" id="note2">Wyobraź sobie że wysyłam ci milion małych serduszek i przypominam: jesteś naprawdę fajną osobą a świat jest lepszy z tobą w nim ♡</p></div>
+<div class="open-card"><strong>…chcesz pamiętać że ktoś ci kibicuje 🪽</strong><br/><button onclick="toggleNote('note3')">otwórz wiadomość</button><p class="hidden-note" id="note3">Kibicuję ci w twoich planach marzeniach i małych krokach Nie musisz robić wszystkiego od razu Wierzę że znajdziesz swoją drogę</p></div>
+<div class="open-card"><strong>…chcesz po prostu poczytać coś miłego 🌸</strong><br/><button onclick="toggleNote('note4')">otwórz wiadomość</button><p class="hidden-note" id="note4">Dziękuję za to że jesteś sobą Twoja obecność rozmowy i dobre chwile są dla mnie ważne Niech spotyka cię dużo ciepła ❤️</p></div>
+</section>
+<section class="panel">
+<h2>20 małych powodów do uśmiechu 🌼</h2>
+<div class="compliment-grid">
+<div class="compliment">♡ Masz w sobie dużo dobra</div><div class="compliment">♡ Twoje rozmowy są ważne</div>
+<div class="compliment">♡ Potrafisz rozjaśnić dzień</div><div class="compliment">♡ Jesteś wyjątkowa na swój sposób</div>
+<div class="compliment">♡ Można z tobą dzielić myśli</div><div class="compliment">♡ Wnosisz miłe chwile</div>
+<div class="compliment">♡ Zasługujesz na szacunek</div><div class="compliment">♡ Twoje marzenia mają znaczenie</div>
+<div class="compliment">♡ Nie musisz być idealna</div><div class="compliment">♡ Twoje emocje są ważne</div>
+<div class="compliment">♡ Masz prawo odpoczywać</div><div class="compliment">♡ Twoja szczerość jest cenna</div>
+<div class="compliment">♡ Jesteś kimś kogo warto poznać</div><div class="compliment">♡ Potrafisz dawać radość</div>
+<div class="compliment">♡ Małe rzeczy też się liczą</div><div class="compliment">♡ Masz przed sobą wiele możliwości</div>
+<div class="compliment">♡ Warto słuchać twojego głosu</div><div class="compliment">♡ Twoja obecność ma znaczenie</div>
+<div class="compliment">♡ Dobrze że jesteś</div><div class="compliment">♡ Po prostu: jesteś Heleną ❤️</div>
+</div>
+</section>
+<section class="panel">
+<h2>mały quiz o tym prezencie 🎀</h2>
+<div class="question"><strong>1 Dla kogo jest ten prezent?</strong><br/><button onclick="quizAnswer(false)">Dla kota</button><button onclick="quizAnswer(true)">Dla Heleny ❤️</button></div>
+<div class="question"><strong>2 Kto przygotował te słowa?</strong><br/><button onclick="quizAnswer(true)">Jej brat</button><button onclick="quizAnswer(false)">Kosmiczny kurier</button></div>
+<div class="question"><strong>3 Co jest najważniejsze?</strong><br/><button onclick="quizAnswer(false)">Perfekcja</button><button onclick="quizAnswer(true)">Życzliwość i pamięć o sobie</button></div>
+<p aria-live="polite" id="quizresult"></p>
+</section>
+<section class="panel">
+<h2>życzenia dla ciebie ✨</h2>
+<p>Życzę ci dni w których będziesz mieć powody do śmiechu ludzi przy których możesz być sobą odwagi do spełniania marzeń i spokoju wtedy kiedy go potrzebujesz</p>
+<p>Niech nawet zwyczajny dzień przyniesie ci coś dobrego: miłą wiadomość ulubioną piosenkę piękne niebo albo rozmowę która zostanie z tobą na długo</p>
+<p>Przede wszystkim pamiętaj że jesteś ważna i zasługujesz na dobro 🌷</p>
+</section>
+\n
+<section class="panel">
+<h2>mały pamiętnik dobrych chwil 📖</h2>
+<p>Niech ta strona będzie takim małym pudełkiem na miłe słowa Nie wszystko musi być wielkim wydarzeniem — czasem najfajniejsze są zwykłe momenty</p>
+<div class="memory-list">
+<div class="memory"><strong>☕ zwyczajny dzień</strong>Oby nawet zwykły poniedziałek potrafił przynieść ci coś co sprawi że pomyślisz: „to był całkiem dobry dzień”</div>
+<div class="memory"><strong>🌈 chwila śmiechu</strong>Niech zawsze znajdzie się coś zabawnego co rozładuje stres i przypomni że życie ma też lekką stronę</div>
+<div class="memory"><strong>🌌 spokojny wieczór</strong>Życzę ci odpoczynku ulubionej muzyki i myśli które nie pędzą jak szalone</div>
+<div class="memory"><strong>🎉 coś nowego</strong>Niech czekają na ciebie nowe doświadczenia dobre niespodzianki i rzeczy z których będziesz dumna</div>
+</div>
+</section>
+<section class="panel">
+<h2>30 małych karteczek z dobrym słowem 💗</h2>
+<p>Wybierz numer karteczki Każda ma coś miłego do przypomnienia</p>
+<div class="compliment-grid">
+<div class="compliment"><strong>Karteczka 1</strong><br/>♡ Jesteś ważna nawet w dni kiedy sama o tym zapominasz</div>\n<div class="compliment"><strong>Karteczka 2</strong><br/>♡ Nie musisz mieć wszystkiego poukładanego</div>\n<div class="compliment"><strong>Karteczka 3</strong><br/>♡ Twoje tempo jest okej</div>\n<div class="compliment"><strong>Karteczka 4</strong><br/>♡ Masz prawo mówić co czujesz</div>\n<div class="compliment"><strong>Karteczka 5</strong><br/>♡ Oby dziś spotkało cię coś miłego</div>\n<div class="compliment"><strong>Karteczka 6</strong><br/>♡ Niech twoje marzenia mają przestrzeń żeby rosnąć</div>\n<div class="compliment"><strong>Karteczka 7</strong><br/>♡ Jeden mały krok też jest krokiem</div>\n<div class="compliment"><strong>Karteczka 8</strong><br/>♡ Zasługujesz na przyjaźń pełną szacunku</div>\n<div class="compliment"><strong>Karteczka 9</strong><br/>♡ Nie musisz nikomu udowadniać swojej wartości</div>\n<div class="compliment"><strong>Karteczka 10</strong><br/>♡ Twoje poczucie humoru niech nigdy nie znika</div>\n<div class="compliment"><strong>Karteczka 11</strong><br/>♡ Obyś często słyszała szczere dobre słowa</div>\n<div class="compliment"><strong>Karteczka 12</strong><br/>♡ Niech otaczają cię ludzie przy których czujesz się swobodnie</div>\n<div class="compliment"><strong>Karteczka 13</strong><br/>♡ Masz w sobie rzeczy których nie da się zastąpić</div>\n<div class="compliment"><strong>Karteczka 14</strong><br/>♡ Niech każdy tydzień przyniesie choć jedną miłą niespodziankę</div>\n<div class="compliment"><strong>Karteczka 15</strong><br/>♡ Twoje pomysły są warte wysłuchania</div>\n<div class="compliment"><strong>Karteczka 16</strong><br/>♡ Możesz odpocząć bez poczucia winy</div>\n<div class="compliment"><strong>Karteczka 17</strong><br/>♡ Niech ulubiona piosenka poprawi ci humor</div>\n<div class="compliment"><strong>Karteczka 18</strong><br/>♡ Obyś miała odwagę próbować nowych rzeczy</div>\n<div class="compliment"><strong>Karteczka 19</strong><br/>♡ Nie wszystko musi wyjść za pierwszym razem</div>\n<div class="compliment"><strong>Karteczka 20</strong><br/>♡ Twoje dobre serce jest cenne</div>\n<div class="compliment"><strong>Karteczka 21</strong><br/>♡ Świat jest pełen pięknych miejsc do odkrycia</div>\n<div class="compliment"><strong>Karteczka 22</strong><br/>♡ Niech będzie dużo powodów do dumy z siebie</div>\n<div class="compliment"><strong>Karteczka 23</strong><br/>♡ Masz prawo zmieniać zdanie i plany</div>\n<div class="compliment"><strong>Karteczka 24</strong><br/>♡ Obyś czuła się bezpiecznie i doceniana</div>\n<div class="compliment"><strong>Karteczka 25</strong><br/>♡ Niech przytrafiają ci się miłe przypadki</div>\n<div class="compliment"><strong>Karteczka 26</strong><br/>♡ Twoje słowa mogą znaczyć więcej niż myślisz</div>\n<div class="compliment"><strong>Karteczka 27</strong><br/>♡ Życzę ci wielu chwil beztroski</div>\n<div class="compliment"><strong>Karteczka 28</strong><br/>♡ Niech trudności będą tylko etapem nie całą historią</div>\n<div class="compliment"><strong>Karteczka 29</strong><br/>♡ Pamiętaj o swoich małych sukcesach</div>\n<div class="compliment"><strong>Karteczka 30</strong><br/>♡ Fajnie że jesteś Heleną ❤️</div>\n</div></section>
+<section class="panel">
+<h2>otwórz kapsułę przyszłości ⏳</h2>
+<p>Wiadomość na później — przeczytaj ją kiedy będziesz chciała przypomnieć sobie ten prezent</p>
+<div class="open-card"><strong>dla Heleny z przyszłości</strong><br/><button onclick="toggleNote('futureNote')">otwórz kapsułę</button>
+<p class="hidden-note" id="futureNote">Hej Heleno z przyszłości! Mam nadzieję że uśmiechasz się teraz choć trochę Może od czasu stworzenia tej strony wydarzyło się wiele rzeczy ale chciałem żebyś pamiętała: ta wiadomość powstała po to żeby powiedzieć ci że jesteś ważną osobą Życzę ci mnóstwa dobrych chwil spokojnych dni odwagi i ludzi którzy będą traktować cię z sercem Niech przyszłość będzie dla ciebie pełna pięknych niespodzianek — Twój brat ❤️</p></div>
+</section>
+<section class="panel">
+<h2>mała lista rzeczy których ci życzę 🎁</h2>
+<div class="memory-list">
+<div class="memory"><strong>🌻 radości</strong>Takiej zwyczajnej codziennej — z muzyki rozmów śmiechu i małych sukcesów</div>
+<div class="memory"><strong>🫶 dobrych ludzi</strong>Osób które cię słuchają szanują twoje granice i cieszą się że jesteś</div>
+<div class="memory"><strong>🌠 spełnionych marzeń</strong>Nawet tych które dziś wydają się odległe Obyś mogła robić kolejne kroki w swoim kierunku</div>
+<div class="memory"><strong>🧸 spokoju</strong>Chwil w których możesz odetchnąć i nie musisz niczego udowadniać</div>
+<div class="memory"><strong>💌 pięknych wspomnień</strong>Takich do których wraca się po czasie z ciepłym uśmiechem</div>
+</div>
+</section>
+\n<section class="panel final">
+<div class="big">♡</div>
+<h2>na sam koniec</h2>
+<p>cieszę się że cię poznałem helena i że możemy razem rozmawiać mam nadzieję że przed nami jeszcze dużo fajnych chwil i wspólnych wspomnień</p>
+<p>pamiętaj że masz brata który bardzo cię ceni i zawsze będzie ci kibicował</p>
+<p><strong>twój brat na zawsze ❤️</strong></p>
+<button onclick="showSurprise()">kliknij jeśli się uśmiechasz ♡</button>
+<p hidden="" id="surprise">masz ogromne szczęście że jesteś na tym świecie helena ❤️</p>
+</section>
+<footer>zrobione specjalnie dla heleny ❤️</footer>
+</main>
+<script>
+// ZMIEŃ TEN KOD NA DATĘ URODZIN HELENY W FORMACIE DDMMYYYY
+const SECRET_PIN = "11052012";
+function unlock(){
+  const entered=document.getElementById('pininput').value;
+  if(entered===SECRET_PIN){
+    document.getElementById('lockscreen').style.display='none';
+    document.getElementById('gift').style.display='block';
+  }else{
+    document.getElementById('pinerror').textContent='to chyba nie ten kod spróbuj jeszcze raz ❤️';
+  }
+}
+document.getElementById('pininput').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
+for(let i=0;i<24;i++){let h=document.createElement('span');h.className='heart';h.textContent='♥';h.style.left=Math.random()*100+'%';h.style.fontSize=(12+Math.random()*22)+'px';h.style.animationDelay=(Math.random()*10)+'s';h.style.animationDuration=(8+Math.random()*8)+'s';document.getElementById('hearts').appendChild(h)}
+function addPhoto(input){if(!input.files||!input.files[0])return;let img=document.createElement('img');img.src=URL.createObjectURL(input.files[0]);let slot=input.parentElement;slot.querySelector('img')?.remove();slot.appendChild(img)}
+function showSurprise(){document.getElementById('surprise').hidden=false}
+function toggleNote(id){const note=document.getElementById(id);note.style.display=note.style.display==='block'?'none':'block'}
+let quizScore=0,quizCount=0;
+function quizAnswer(correct){quizCount++;if(correct)quizScore++;document.getElementById('quizresult').textContent=quizCount>=3?`wynik: ${quizScore}/3 — dziękuję, że otworzyłaś ten prezent ❤️`:(correct?'dobrze! ❤️ ':'spróbuj jeszcze raz ♡ ')+`(${quizCount}/3)`}
+</script>
+</body>
+</html>
+</html>
